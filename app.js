@@ -19,6 +19,8 @@ async function connectRoom(id,isHost=false){
  try{
   channel=supabase.channel('cws-room:'+roomId,{config:{presence:{key:playerId},broadcast:{self:false}}});
   channel.on('presence',{event:'sync'},paint);
+  channel.on('presence',{event:'join'},paint);
+  channel.on('presence',{event:'leave'},paint);
   channel.on('broadcast',{event:'start-game'},({payload})=>launchGame(payload.mode||'competitive'));
   channel.subscribe(async status=>{
    if(status==='SUBSCRIBED'){
@@ -27,7 +29,7 @@ async function connectRoom(id,isHost=false){
      $('lobbyStatus').textContent='This room is full (maximum 4 players).';
      await channel.unsubscribe();channel=null;connecting=false;return;
     }
-    try{await channel.track({playerId,name:playerName,joinedAt:Date.now()});$('lobbyStatus').textContent='Connected! Share your room code with friends.';paint()}
+    try{await channel.track({playerId,name:playerName,joinedAt:Date.now()});$('lobbyStatus').textContent='Connected! Share your room code with friends.';paint();setTimeout(paint,350)}
     catch(err){$('lobbyStatus').textContent='Room created, but joining failed. Please refresh and try again.';console.error(err)}
     connecting=false;
    }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
