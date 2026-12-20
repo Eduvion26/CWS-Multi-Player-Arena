@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
 const SUPABASE_URL='https://dahqhlvnhxsxydxpekax.supabase.co';
-const SUPABASE_KEY='sb_publishable_43SbqueivWx_9ipbjdFVdw_cl_1AgY';
+const SUPABASE_KEY='sb_publishable_43SbqueivWx_9ipbjdFVdw_clb_1AgY';
 const COLOR_DASH_URL='https://cwscolor-dash.vercel.app';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
 const playerId='P-'+crypto.randomUUID().slice(0,6).toUpperCase(),playerName='Player '+Math.floor(10+Math.random()*90);
